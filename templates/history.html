@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card p-4">
+    <h2>Sales History</h2>
+    <table class="table table-striped">
+        <thead class="table-primary">
+            <tr><th>Date & Time</th><th>Items</th><th>Total</th></tr>
+        </thead>
+        <tbody>
+            {% for s in sales %}
+            <tr>
+                <td>{{ s.date.strftime('%Y-%m-%d %H:%M') if s.date else 'N/A' }}</td>
+                <td>{% for i in s.get('items', []) %}{{i.name}} ({{i.qty}}), {% endfor %}</td>
+                <td>{{ s.get('total', 0) }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

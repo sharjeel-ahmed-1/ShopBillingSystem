@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Shop POS Pro</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background-color: #f8f9fa; }
+        .card { box-shadow: 0 4px 8px rgba(0,0,0,0.1); border-radius: 10px; }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-dark bg-primary mb-4 p-3">
+        <div class="container">
+            <a class="navbar-brand" href="/"><b>Shop POS Pro</b></a>
+            <div>
+                <a class="text-white me-3" href="/">Billing</a>
+                <a class="text-white me-3" href="/inventory">Inventory</a>
+                <a class="text-white me-3" href="/history">History</a>
+                <a class="text-white" href="/dashboard">Dashboard</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        {% block content %}{% endblock %}
+    </div>
+</body>
+</html>
